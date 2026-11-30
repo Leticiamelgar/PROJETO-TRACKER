@@ -2,11 +2,10 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "./DashboardAluno.css";
-import logoGB from "../assets/logo.png";
+import logoGB from "../assets/Logo.png";
 
 export default function DashboardAluno() {
   const navigate = useNavigate();
-  const [dados, setDados] = useState(null);
   const [historicoPresenca, setHistoricoPresenca] = useState([]);
 
   useEffect(() => {
@@ -17,7 +16,6 @@ export default function DashboardAluno() {
     }
 
     const dadosUsuario = JSON.parse(usuarioLogado);
-    setDados(dadosUsuario);
 
     const fetchPresencas = async () => {
       try {

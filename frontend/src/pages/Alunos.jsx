@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "./Dashboard.css";
 import "./Alunos.css";
-import logoGB from "../assets/logo.png";
+import logoGB from "../assets/Logo.png";
 
 export default function Alunos() {
   const navigate = useNavigate();
@@ -29,7 +29,16 @@ export default function Alunos() {
   };
 
   useEffect(() => {
-    fetchAlunos();
+    const carregarAlunos = async () => {
+      try {
+        const response = await api.get("/alunos/listar");
+        setListaAlunos(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar alunos:", error);
+      }
+    };
+
+    carregarAlunos();
   }, []);
 
   const handleLogout = () => {
@@ -80,7 +89,7 @@ export default function Alunos() {
       try {
         await api.delete(`/alunos/${id}`);
         fetchAlunos();
-      } catch (error) {
+      } catch {
         alert("Erro ao excluir aluno.");
       }
     }

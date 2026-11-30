@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import "./DashboardAluno.css";
-import logoGB from "../assets/logo.png";
+import logoGB from "../assets/Logo.png";
 
 export default function GraduacaoAluno() {
   const navigate = useNavigate();
   const [alunoDb, setAlunoDb] = useState(null);
   const [carregando, setCarregando] = useState(true);
+  const [mensagemErro, setMensagemErro] = useState("");
 
   // Regra de tempo igual à do professor
   const getTempoNecessario = (faixa, grau) => {
@@ -36,6 +37,7 @@ export default function GraduacaoAluno() {
         setAlunoDb(response.data);
       } catch (error) {
         console.error("Erro ao carregar dados do aluno:", error);
+        setMensagemErro("Erro ao carregar os dados do aluno.");
       } finally {
         setCarregando(false);
       }
